@@ -563,7 +563,7 @@ function package_base() {
     install_pyftpdlib
     install_ultimate_vimrc                              # Make vim usable OOFB
     install_neovim
-    install_mdcat                                       # cat markdown files
+    # install_mdcat                                       # cat markdown files  # SKIPPED - Strategy B
     add-aliases bat
     add-test-command "bat --version"
     DEBIAN_FRONTEND=noninteractive fapt macchanger      # Macchanger

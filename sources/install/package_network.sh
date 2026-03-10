@@ -138,7 +138,7 @@ function install_autorecon() {
     git -C /opt/tools clone --depth 1 https://gitlab.com/kalilinux/packages/tnscmd10g.git
     ln -sv /opt/tools/tnscmd10g/tnscmd10g /usr/bin/tnscmd10g
     fapt dnsrecon wkhtmltopdf
-    pipx install --system-site-packages git+https://github.com/Tib3rius/AutoRecon
+    pipx install --system-site-packages git+https://github.com/AutoRecon/AutoRecon
     add-history autorecon
     # test below cannot work because test runner cannot have a valid display
     # add-test-command "autorecon --version"
@@ -359,7 +359,7 @@ function package_network() {
     install_shuffledns              # Wrapper around massdns to enumerate valid subdomains
     install_tailscale               # Zero config VPN for building secure networks
     install_ligolo-ng               # Tunneling tool that uses a TUN interface
-    install_rustscan
+    # install_rustscan  # SKIPPED - Strategy B
     install_legba                   # Login Scanner
     install_ssh-audit               # SSH server audit
     install_penelope                # Shell handler

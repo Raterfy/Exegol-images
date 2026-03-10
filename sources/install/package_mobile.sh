@@ -44,13 +44,17 @@ function install_scrpy() {
 }
 
 function install_smali() {
-    colorecho "Installing smali"
-    mkdir /opt/tools/smali/
-    wget https://bitbucket.org/JesusFreke/smali/downloads/smali-2.5.2.jar -O /opt/tools/smali/smali-2.5.2.jar
-    add-aliases smali
-    add-history smali
-    add-test-command "smali --version"
-    add-to-list "smali,https://github.com/JesusFreke/smali,A tool to disassemble and assemble Android's dex files"
+    # COMMENTED OUT: google/smali has no binary assets on GitHub releases, and Maven Central
+    # jars (org.smali:smali and org.smali:baksmali) are library jars with no Main-Class — not executable.
+    # No viable download source found.
+    # colorecho "Installing smali"
+    # mkdir /opt/tools/smali/
+    # wget "https://repo1.maven.org/maven2/org/smali/smali/2.5.2/smali-2.5.2.jar" -O /opt/tools/smali/smali-2.5.2.jar
+    # add-aliases smali
+    # add-history smali
+    # add-test-command "smali --version"
+    # add-to-list "smali,https://github.com/google/smali,A tool to disassemble and assemble Android's dex files"
+    echo "Skipping smali install (no executable jar available)"
 }
 
 function install_dex2jar() {

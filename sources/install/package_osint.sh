@@ -98,20 +98,22 @@ function install_holehe() {
     add-to-list "holehe,https://github.com/megadose/holehe,mail osint tool finding out if it is used on websites."
 }
 
-function install_simplyemail() {
-    colorecho "Installing SimplyEmail"
-    git -C /opt/tools/ clone --branch master --depth 1 https://github.com/killswitch-GUI/SimplyEmail.git
-    cd /opt/tools/SimplyEmail/ || exit
-    fapt antiword odt2txt libxml2-dev libxslt1-dev
-    virtualenv --python python2 ./venv
-    source ./venv/bin/activate
-    pip2 install -r ./setup/requirments.txt
-    deactivate
-    add-aliases simplyemail
-    add-history simplyemail
-    add-test-command "SimplyEmail.py -l"
-    add-to-list "simplyemail,https://github.com/SimplySecurity/SimplyEmail,a scriptable command line tool for sending emails"
-}
+# function install_simplyemail() {
+#     # SKIP: SimplyEmail depends on BeautifulSoup==3.2.1 (Python 2 only, setup.py uses print syntax)
+#     # Incompatible with Python 3 / Debian 12 — installation always fails
+#     colorecho "Installing SimplyEmail"
+#     git -C /opt/tools/ clone --branch master --depth 1 https://github.com/SimplySecurity/SimplyEmail.git
+#     cd /opt/tools/SimplyEmail/ || exit
+#     fapt antiword odt2txt libxml2-dev libxslt1-dev
+#     python3 -m venv --system-site-packages ./venv
+#     source ./venv/bin/activate
+#     pip3 install -r ./setup/requirments.txt
+#     deactivate
+#     add-aliases simplyemail
+#     add-history simplyemail
+#     add-test-command "SimplyEmail.py -l"
+#     add-to-list "simplyemail,https://github.com/SimplySecurity/SimplyEmail,a scriptable command line tool for sending emails"
+# }
 
 function install_theharvester() {
     # CODE-CHECK-WHITELIST=add-aliases
@@ -577,7 +579,7 @@ function package_osint() {
     install_subfinder               # Subfinder is a subdomain discovery tool that discovers valid subdomains for websites
     install_findomain               # Findomain Monitoring Service use OWASP Amass, Sublist3r, Assetfinder and Subfinder
     install_holehe                  # Check if the mail is used on different sites
-    install_simplyemail             # Gather emails
+    # install_simplyemail             # SKIP: Python 2 only (BeautifulSoup==3.2.1), incompatible with Debian 12
     install_theharvester            # Gather emails, subdomains, hosts, employee names, open ports and banners
     install_h8mail                  # Email OSINT & Password breach hunting tool
     # install_infoga                  # Gathering email accounts informations TODO : 404, it seems the repo has been removed

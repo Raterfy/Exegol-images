@@ -650,9 +650,9 @@ function install_lnkup() {
     colorecho "Installing LNKUp"
     git -C /opt/tools/ clone --depth 1 https://github.com/Plazmaz/LNKUp
     cd /opt/tools/LNKUp || exit
-    virtualenv --python python2 ./venv
+    python3 -m venv --system-site-packages ./venv
     source ./venv/bin/activate
-    pip2 install -r requirements.txt
+    pip3 install -r requirements.txt
     deactivate
     add-aliases lnkup
     add-history lnkup
@@ -1736,7 +1736,8 @@ function package_ad() {
     install_pywerview
     install_freeipscanner
     # install_scrtdnsdump          # This tool is a fork of adidnsdump (https://github.com/dirkjanm/adidnsdump). We are currently waiting to see if a PR will be made.
-    install_bloodhound-ce          # AD (Community Edition) security tool for reconnaissance and attacking AD environments
+     # COMMENTED OUT: yarn build fails with "ReferenceError: crypto is not defined" (Node.js version too old for bh-shared-ui ESM)
+     # install_bloodhound-ce          # AD (Community Edition) security tool for reconnaissance and attacking AD environments
     install_ntlm_theft
     install_abuseACL
     install_bloodyAD               # Active Directory privilege escalation swiss army knife.

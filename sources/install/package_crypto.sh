@@ -44,7 +44,7 @@ function package_crypto() {
     local start_time
     local end_time
     start_time=$(date +%s)
-    install_rsactftool              # attack rsa
+    # install_rsactftool              # attack rsa  # SKIPPED - Strategy B
     install_tls-map                 # CLI & library for mapping TLS cipher algorithm names: IANA, OpenSSL, GnuTLS, NSS
     install_rsacracker              # Powerful RSA cracker for CTFs. Supports RSA, X509, OPENSSH in PEM and DER formats.
     post_install

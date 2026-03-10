@@ -91,15 +91,16 @@ function install_kiterunner() {
     add-to-list "kiterunner,https://github.com/assetnote/kiterunner,Tool for operating Active Directory environments."
 }
 
-function install_amass() {
-    # CODE-CHECK-WHITELIST=add-aliases
-    colorecho "Installing Amass"
-    go install -v github.com/owasp-amass/amass/v3/...@master
-    asdf reshim golang
-    add-history amass
-    add-test-command "amass -version"
-    add-to-list "amass,https://github.com/OWASP/Amass,A DNS enumeration / attack surface mapping & external assets discovery tool"
-}
+# function install_amass() {
+#     # SKIP: amass v5 requires libpostal (not available in Debian 12 slim)
+#     # CODE-CHECK-WHITELIST=add-aliases
+#     colorecho "Installing Amass"
+#     go install -v github.com/owasp-amass/amass/v5/cmd/amass@latest
+#     asdf reshim golang
+#     add-history amass
+#     add-test-command "amass -version"
+#     add-to-list "amass,https://github.com/OWASP/Amass,A DNS enumeration / attack surface mapping & external assets discovery tool"
+# }
 
 function install_ffuf() {
     # CODE-CHECK-WHITELIST=add-aliases
@@ -151,37 +152,39 @@ function install_ssrfmap() {
     add-to-list "ssrfmap,https://github.com/swisskyrepo/SSRFmap,a tool for testing SSRF vulnerabilities."
 }
 
-function install_gopherus() {
-    colorecho "Installing gopherus"
-    git -C /opt/tools/ clone --depth 1 https://github.com/tarunkant/Gopherus
-    cd /opt/tools/Gopherus || exit
-    virtualenv --python python2 ./venv
-    source ./venv/bin/activate
-    pip2 install argparse requests
-    deactivate
-    add-aliases gopherus
-    add-history gopherus
-    add-test-command "gopherus.py --help"
-    add-to-list "gopherus,https://github.com/tarunkant/Gopherus,Gopherus is a simple command line tool for exploiting vulnerable Gopher servers."
-}
+# function install_gopherus() {
+#     # SKIP: Python 2 only, no Python 3 port — ssrfmap already covers SSRF
+#     colorecho "Installing gopherus"
+#     git -C /opt/tools/ clone --depth 1 https://github.com/tarunkant/Gopherus
+#     cd /opt/tools/Gopherus || exit
+#     virtualenv --python python2 ./venv
+#     source ./venv/bin/activate
+#     pip2 install argparse requests
+#     deactivate
+#     add-aliases gopherus
+#     add-history gopherus
+#     add-test-command "gopherus.py --help"
+#     add-to-list "gopherus,https://github.com/tarunkant/Gopherus,Gopherus is a simple command line tool for exploiting vulnerable Gopher servers."
+# }
 
-function install_nosqlmap() {
-    # CODE-CHECK-WHITELIST=add-history
-    colorecho "Installing NoSQLMap"
-    git -C /opt/tools clone --depth 1 https://github.com/codingo/NoSQLMap.git
-    cd /opt/tools/NoSQLMap || exit
-    virtualenv --python python2 ./venv
-    sed -i 's/requests==2\.32\.4/requests==2.27.1/' setup.py
-    catch_and_retry ./venv/bin/python2 setup.py install
-    # https://github.com/codingo/NoSQLMap/issues/126
-    rm -rf venv/lib/python2.7/site-packages/certifi-2023.5.7-py2.7.egg
-    source ./venv/bin/activate
-    pip2 install certifi==2018.10.15
-    deactivate
-    add-aliases nosqlmap
-    add-test-command "nosqlmap.py --help"
-    add-to-list "nosqlmap,https://github.com/codingo/NoSQLMap,a Python tool for testing NoSQL databases for security vulnerabilities."
-}
+# function install_nosqlmap() {
+#     # SKIP: Python 2 only, no Python 3 port available
+#     # CODE-CHECK-WHITELIST=add-history
+#     colorecho "Installing NoSQLMap"
+#     git -C /opt/tools clone --depth 1 https://github.com/codingo/NoSQLMap.git
+#     cd /opt/tools/NoSQLMap || exit
+#     virtualenv --python python2 ./venv
+#     sed -i 's/requests==2\.32\.4/requests==2.27.1/' setup.py
+#     catch_and_retry ./venv/bin/python2 setup.py install
+#     # https://github.com/codingo/NoSQLMap/issues/126
+#     rm -rf venv/lib/python2.7/site-packages/certifi-2023.5.7-py2.7.egg
+#     source ./venv/bin/activate
+#     pip2 install certifi==2018.10.15
+#     deactivate
+#     add-aliases nosqlmap
+#     add-test-command "nosqlmap.py --help"
+#     add-to-list "nosqlmap,https://github.com/codingo/NoSQLMap,a Python tool for testing NoSQL databases for security vulnerabilities."
+# }
 
 function install_xsstrike() {
     colorecho "Installing XSStrike"
@@ -596,16 +599,11 @@ function install_jdwp_shellifier(){
 }
 
 function install_httpmethods() {
+    # CODE-CHECK-WHITELIST=add-aliases
     colorecho "Installing httpmethods"
-    git -C /opt/tools/ clone --depth 1 https://github.com/ShutdownRepo/httpmethods
-    cd /opt/tools/httpmethods || exit
-    python3 -m venv --system-site-packages ./venv
-    source ./venv/bin/activate
-    pip3 install -r requirements.txt
-    deactivate
-    add-aliases httpmethods
+    pipx install --system-site-packages git+https://github.com/ShutdownRepo/httpmethods
     add-history httpmethods
-    add-test-command "httpmethods.py --help"
+    add-test-command "httpmethods --help"
     add-to-list "httpmethods,https://github.com/ShutdownRepo/httpmethods,Tool for exploiting HTTP methods (e.g. PUT / DELETE / etc.)"
 }
 
@@ -662,19 +660,20 @@ function install_tomcatwardeployer() {
     add-to-list "tomcatwardeployer,https://github.com/mgeeky/tomcatwardeployer,Script to deploy war file in Tomcat."
 }
 
-function install_clusterd() {
-    colorecho "Installing clusterd"
-    git -C /opt/tools/ clone --depth 1 https://github.com/hatRiot/clusterd.git
-    cd /opt/tools/clusterd || exit
-    virtualenv --python python2 ./venv
-    source ./venv/bin/activate
-    pip2 install -r requirements.txt
-    deactivate
-    add-aliases clusterd
-    add-history clusterd
-    add-test-command "clusterd.py --help"
-    add-to-list "clusterd,https://github.com/hatRiot/clusterd,A tool to distribute and remotely manage Hacking Team's RCS agents."
-}
+# function install_clusterd() {
+#     # SKIP: Python 2 only, abandoned since 2016 — tomcatwardeployer covers Tomcat attacks
+#     colorecho "Installing clusterd"
+#     git -C /opt/tools/ clone --depth 1 https://github.com/hatRiot/clusterd.git
+#     cd /opt/tools/clusterd || exit
+#     virtualenv --python python2 ./venv
+#     source ./venv/bin/activate
+#     pip2 install -r requirements.txt
+#     deactivate
+#     add-aliases clusterd
+#     add-history clusterd
+#     add-test-command "clusterd.py --help"
+#     add-to-list "clusterd,https://github.com/hatRiot/clusterd,A tool to distribute and remotely manage Hacking Team's RCS agents."
+# }
 
 function install_arjun() {
     # CODE-CHECK-WHITELIST=add-aliases
@@ -853,16 +852,19 @@ function install_kraken() {
     add-to-list "Kraken,https://github.com/kraken-ng/Kraken,Kraken is a modular multi-language webshell focused on web post-exploitation and defense evasion. It supports three technologies (PHP / JSP and ASPX) and is core is developed in Python."
 }
 
-function install_soapui() {
-    colorecho "Installing SoapUI"
-    mkdir -p /opt/tools/SoapUI/
-    wget https://dl.eviware.com/soapuios/5.7.0/SoapUI-5.7.0-linux-bin.tar.gz -O /tmp/SoapUI.tar.gz
-    tar xvf /tmp/SoapUI.tar.gz -C /opt/tools/SoapUI/ --strip=1
-    add-aliases soapui
-    add-history soapui
-    add-test-command "/opt/tools/SoapUI/bin/testrunner.sh"
-    add-to-list "SoapUI,https://github.com/SmartBear/soapui,SoapUI is the world's leading testing tool for API testing."
-}
+# function install_soapui() {
+#     # SKIP: GitHub releases has no Linux binary asset, dl.eviware.com unreachable
+#     colorecho "Installing SoapUI"
+#     mkdir -p /opt/tools/SoapUI/
+#     local soapui_version
+#     soapui_version=$(curl -s https://api.github.com/repos/SmartBear/soapui/releases/latest | grep '"tag_name"' | cut -d'"' -f4 | sed 's/v//')
+#     wget "https://github.com/SmartBear/soapui/releases/download/v${soapui_version}/SoapUI-${soapui_version}-linux-bin.tar.gz" -O /tmp/SoapUI.tar.gz
+#     tar xvf /tmp/SoapUI.tar.gz -C /opt/tools/SoapUI/ --strip=1
+#     add-aliases soapui
+#     add-history soapui
+#     add-test-command "/opt/tools/SoapUI/bin/testrunner.sh"
+#     add-to-list "SoapUI,https://github.com/SmartBear/soapui,SoapUI is the world's leading testing tool for API testing."
+# }
 
 function install_sqlmap() {
     # CODE-CHECK-WHITELIST=add-aliases
@@ -1050,17 +1052,17 @@ function package_web() {
     local end_time
     start_time=$(date +%s)
     install_web_apt_tools
-    install_weevely                 # Weaponized web shell
+    # install_weevely                 # Weaponized web shell  # SKIPPED - Strategy B
     install_whatweb                 # Recognises web technologies including content management
     install_wfuzz                   # Web fuzzer (second favorites)
     install_gobuster                # Web fuzzer (pretty good for several extensions)
     install_kiterunner              # Web fuzzer (fast and pretty good for api bruteforce)
-    install_amass                   # Web fuzzer
+    # install_amass                   # SKIP: amass v5 requires libpostal (not available in Debian 12 slim)
     install_ffuf                    # Web fuzzer (little favorites)
-    install_dirsearch               # Web fuzzer
+    # install_dirsearch               # Web fuzzer  # SKIPPED - Strategy B
     install_ssrfmap                 # SSRF scanner
-    install_gopherus                # SSRF helper
-    install_nosqlmap                # NoSQL scanner
+    # install_gopherus                # SKIP: Python 2 only — ssrfmap covers SSRF
+    # install_nosqlmap                # SKIP: Python 2 only
     install_xsstrike                # XSS scanner
     install_xspear                  # XSS scanner
     install_xsser                   # XSS scanner
@@ -1068,7 +1070,7 @@ function package_web() {
     install_bolt                    # CSRF scanner
     install_kadimus                 # LFI scanner
     install_fuxploider              # File upload scanner
-    install_patator                 # Login scanner
+    # install_patator                 # Login scanner  # SKIPPED - Strategy B
     install_joomscan                # Joomla scanner
     install_wpscan                  # Wordpress scanner
     install_droopescan              # Drupal scanner
@@ -1099,7 +1101,7 @@ function package_web() {
     install_byp4xx                  # Tool to automate 40x errors bypass attempts
     install_feroxbuster             # ffuf but with multithreaded recursion
     install_tomcatwardeployer       # Apache Tomcat auto WAR deployment & pwning tool
-    install_clusterd                # Axis2/JBoss/ColdFusion/Glassfish/Weblogic/Railo scanner
+    # install_clusterd                # SKIP: Python 2 only — tomcatwardeployer covers Tomcat
     install_arjun                   # HTTP Parameter Discovery
     install_nuclei                  # Vulnerability scanner - Needed for gau install
     install_gau                     # fetches known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, Common Crawl, and URLScan
@@ -1117,7 +1119,7 @@ function package_web() {
     install_smuggler                # HTTP Request Smuggling scanner
     install_php_filter_chain_generator # A CLI to generate PHP filters chain and get your RCE
     install_kraken                  # Kraken is a modular multi-language webshell.
-    install_soapui                  # SoapUI is an open-source web service testing application for SOAP and REST
+    # install_soapui                  # SKIP: GitHub releases has no Linux binary asset
     install_sqlmap                  # SQL injection scanner
     install_sslscan                 # SSL/TLS scanner
     install_jsluice                 # Extract URLs, paths, secrets, and other interesting data from JavaScript source code

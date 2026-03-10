@@ -36,25 +36,26 @@ function install_binwalk() {
     add-to-list "binwalk,https://github.com/ReFirmLabs/binwalk,Binwalk is a tool for analyzing / reverse engineering / and extracting firmware images."
 }
 
-function install_volatility2() {
-    colorecho "Installing volatility"
-    fapt pcregrep yara libjpeg-dev zlib1g-dev
-    git -C /opt/tools/ clone --depth 1 https://github.com/volatilityfoundation/volatility
-    cd /opt/tools/volatility || exit
-    virtualenv --python python2 ./venv
-    source ./venv/bin/activate
-    pip2 install pycryptodome distorm3 pillow openpyxl
-    pip2 install ujson --no-use-pep517
-    python2 setup.py install
-    deactivate
-    # https://github.com/volatilityfoundation/volatility/issues/535#issuecomment-407571161
-    ln -s /usr/local/lib/python2.7/dist-packages/usr/lib/libyara.so /usr/lib/libyara.so
-    add-aliases volatility2
-    # TODO: Improve volatility2 history
-    add-history volatility2
-    add-test-command "volatility2 --help"
-    add-to-list "volatility2,https://github.com/volatilityfoundation/volatility,Volatile memory extraction utility framework"
-}
+# function install_volatility2() {
+#     # SKIP: Python 2 only — volatility3 is already installed and actively maintained
+#     colorecho "Installing volatility"
+#     fapt pcregrep yara libjpeg-dev zlib1g-dev
+#     git -C /opt/tools/ clone --depth 1 https://github.com/volatilityfoundation/volatility
+#     cd /opt/tools/volatility || exit
+#     virtualenv --python python2 ./venv
+#     source ./venv/bin/activate
+#     pip2 install pycryptodome distorm3 pillow openpyxl
+#     pip2 install ujson --no-use-pep517
+#     python2 setup.py install
+#     deactivate
+#     # https://github.com/volatilityfoundation/volatility/issues/535#issuecomment-407571161
+#     ln -s /usr/local/lib/python2.7/dist-packages/usr/lib/libyara.so /usr/lib/libyara.so
+#     add-aliases volatility2
+#     # TODO: Improve volatility2 history
+#     add-history volatility2
+#     add-test-command "volatility2 --help"
+#     add-to-list "volatility2,https://github.com/volatilityfoundation/volatility,Volatile memory extraction utility framework"
+# }
 
 function install_volatility3() {
     colorecho "Installing volatility3"
@@ -143,7 +144,7 @@ function package_forensic() {
     start_time=$(date +%s)
     install_forensic_apt_tools
     install_binwalk                 # Tool to find embedded files
-    install_volatility2             # Memory analysis tool
+    # install_volatility2             # SKIP: Python 2 only — volatility3 already installed
     install_volatility3             # Memory analysis tool v2
     install_trid                    # filetype detection tool
     install_peepdf                  # PDF analysis

@@ -79,7 +79,7 @@ function package_most_used() {
     install_nuclei                  # Vulnerability scanner
     install_evilwinrm               # WinRM shell
     install_john                    # Password cracker
-    install_weevely                 # Weaponized web shell
+    # install_weevely                 # Weaponized web shell  # SKIPPED - Strategy B
     install_sqlmap                  # SQL injection scanner
     install_netexec                 # Crackmapexec repo
     install_sslscan                 # SSL/TLS scanner
